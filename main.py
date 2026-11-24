@@ -1,28 +1,20 @@
 import global_variables as g
 import moves as m
-
-def draw_board():
-    print(f"{g.elements[0]} | {g.elements[1]} | {g.elements[2]}")
-    print("---------")
-    print(f"{g.elements[3]} | {g.elements[4]} | {g.elements[5]}")
-    print("---------")
-    print(f"{g.elements[6]} | {g.elements[7]} | {g.elements[8]}")
+import result as r
 
 while g.running:
-    draw_board()
+    g.draw_board()
 
     move=m.user_move()
-
+    r.checkResult(g.elements,'User')
+    if g.running==False:
+        break
+    
     move=m.computer_move()
-
-    if " " not in g.elements:
-        draw_board()
-        g.running=False
-    
-
-    
-    
-
+    r.checkResult(g.elements,"Computer")
+    if g.running==False:
+        break
+ 
     
     
         

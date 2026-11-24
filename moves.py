@@ -11,7 +11,7 @@ def user_move():
             move=int(input("Enter your move position(1-9): "))-1
         g.elements[move]='X' 
     except:
-        print("error")
+        user_move()
 
 
 def computer_move():
