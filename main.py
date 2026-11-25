@@ -8,12 +8,23 @@ while g.running:
     move=m.user_move()
     r.checkResult(g.elements,'User')
     if g.running==False:
-        break
+        c=int(input("Press 1 to rematch: "))
+        if c==1:
+            g.running=True
+            g.elements=[' ',' ',' ',' ',' ',' ',' ',' ',' ']
+        else:
+            break
     
     move=m.computer_move()
     r.checkResult(g.elements,"Computer")
     if g.running==False:
-        break
+        if g.running==False:
+            c=int(input("Press 1 to rematch: "))
+            if c==1:
+                g.running=True
+                g.elements=[' ',' ',' ',' ',' ',' ',' ',' ',' ']
+            else:
+                break
  
     
     
